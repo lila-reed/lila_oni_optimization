@@ -28,6 +28,10 @@ namespace Lila.OniOptimization
                     Debug.LogWarning(Tag + "Unsupported build " + build + ". No patches applied.");
                     return;
                 }
+                // ONI normally initializes the active locale after loading mod DLLs.
+                try { ModText.Register(mod, Localization.GetCurrentLanguageCode()); }
+                catch (Exception e) { Warn("localization", e); }
+
                 var disabled = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 string file = Path.Combine(path, "disabled.txt");
                 if (File.Exists(file))

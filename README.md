@@ -1,10 +1,10 @@
 # Lila ONI Optimization
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [한국어](README.ko.md) · [Русский](README.ru.md)
 
 Lila ONI Optimization is a standalone performance mod for *Oxygen Not Included*. It helps keep the camera and controls responsive in large or late-game colonies, both while paused and when the simulation struggles to keep up.
 
-**Game compatibility** — Mod version `0.1.0` supports **U60-766861 only**. On other builds the mod applies no patches. After a game update, use a compatible release. Editing `mod_info.yaml` alone won't enable the patches.
+**Game compatibility** — Mod version `0.1.1` supports **U60-766861 only**. On other builds the mod applies no patches. After a game update, use a compatible release. Editing `mod_info.yaml` alone won't enable the patches.
 
 ## What it does
 
@@ -41,7 +41,7 @@ With the .NET SDK and the game installed, open PowerShell in the repository root
 .\build.ps1 -Install
 ```
 
-If the game is in a different Steam library, supply its installation folder.
+If the game is in a different Steam library, specify its installation folder with `-GameDir`.
 
 ```powershell
 .\build.ps1 -Install -GameDir 'D:\SteamLibrary\steamapps\common\OxygenNotIncluded'
@@ -54,6 +54,10 @@ To build the ZIP without installing, run `.\build.ps1`. The package appears in `
 1. Launch the game, open **Mods**, enable **Lila ONI Optimization** and restart when prompted.
 2. Load a colony and play as usual. All three features are on by default and activate automatically when their conditions are met.
 3. To check which patches loaded, search `%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log` for `[Lila.OniOptimization]`. If another mod has already patched a required method, the affected feature is skipped and the others can still load.
+
+### Language
+
+Once the mod is enabled and the game restarts, its name and tooltip in **Mods** follow the game language. Open **Translations** in the main menu, choose English, Simplified Chinese, Korean or Russian, and restart when prompted. Before the mod loads, or for other languages, the entry uses English.
 
 ## Choose a speed
 

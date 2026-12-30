@@ -1,4 +1,4 @@
-[b]Version 0.1.0 | Oxygen Not Included U60-766861 only[/b]
+[b]Version 0.1.1 | Oxygen Not Included U60-766861 only[/b]
 On other game builds, the mod applies no patches. After a game update, please check for a compatible release.
 
 Lila ONI Optimization helps keep the camera and controls responsive on large maps and in late-game colonies. It runs offline, requires no AI assistant or other mods, and adds no components to your saves.
@@ -13,6 +13,8 @@ Paused refresh optimization and frame pacing require at least 524,288 cells acro
 
 [h2]Getting started[/h2]
 Subscribe, enable Lila ONI Optimization in the Mods menu, and restart the game. All three features are enabled by default. If you use a local copy, disable it before enabling the Workshop version.
+
+Once enabled, the mod name and tooltip in the Mods menu follow the game language (English, Simplified Chinese, Korean or Russian).
 
 If the game stutters at 3x speed, try 1x while building. In a short test on one PC with a 1.35-million-cell colony, average FPS at 1x rose from 3.79 to 19.92. The game clock advanced slightly more slowly, from 0.757 to 0.726 game seconds per real second. Results depend on your hardware, save and camera view.
 

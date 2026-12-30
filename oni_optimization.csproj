@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>Lila.OniOptimization</AssemblyName>
     <RootNamespace>Lila.OniOptimization</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <DebugType>none</DebugType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultItems>false</EnableDefaultItems>
