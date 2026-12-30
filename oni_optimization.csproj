@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Lila.OniOptimization</AssemblyName>
+    <RootNamespace>Lila.OniOptimization</RootNamespace>
+    <Version>0.1.0</Version>
+    <DebugType>none</DebugType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <OniManaged Condition="'$(OniManaged)' == ''">../mod/lib</OniManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <Reference Include="$(OniManaged)/Assembly-CSharp.dll;$(OniManaged)/Assembly-CSharp-firstpass.dll;$(OniManaged)/UnityEngine.CoreModule.dll;$(OniManaged)/UnityEngine.InputLegacyModule.dll;$(OniManaged)/UnityEngine.dll;$(OniManaged)/0Harmony.dll" Private="false" />
+    <None Include="mod.yaml;mod_info.yaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
