@@ -1,35 +1,91 @@
 # Lila ONI Optimization
 
-独立的《缺氧》性能 MOD，面向大地图和后期基地。可以单独使用，也可以与 CGM 和 Lila ONI MCP 一起使用。无需启动游戏助手，不联网，不向存档添加组件。
+**English** · [简体中文](README.zh-CN.md)
 
-## 安装
+Lila ONI Optimization is a standalone performance mod for *Oxygen Not Included*. It helps keep the camera and controls responsive in large or late-game colonies, both while paused and when the simulation struggles to keep up.
 
-1. 退出游戏。将 `Lila.OniOptimization.zip` 解压到文档目录的 `Klei\OxygenNotIncluded\mods\Local\Lila.OniOptimization\`。
-2. 检查这一层直接包含 `Lila.OniOptimization.dll`、`mod.yaml`、`mod_info.yaml`，不要多套一层文件夹。
-3. 在游戏「模组」中启用 **Lila ONI Optimization**，按提示重启。
+**Game compatibility** — Mod version `0.1.0` supports **U60-766861 only**. On other builds the mod applies no patches. After a game update, use a compatible release. Editing `mod_info.yaml` alone won't enable the patches.
 
-从源码安装也可以在此目录执行 `./build.ps1 -Install`。需要 .NET SDK 和本机游戏。非默认 Steam 库可传入 `-GameDir 'D:\SteamLibrary\steamapps\common\OxygenNotIncluded'`。只执行 `./build.ps1` 会在 `bin` 中生成压缩包。
+## What it does
 
-本版按 **U60-766861** 校验。其他构建停止应用补丁。游戏更新后请等待适配，改 YAML 的版本号不能代替适配。
+| Feature | What it helps with | When it runs |
+| --- | --- | --- |
+| `idle` | Smoother camera movement while paused | On large maps, once the paused scene settles |
+| `textures` | Fewer redundant texture uploads when viewing overlays | On any map |
+| `pacing` | Smoother controls during long simulation waits | On large maps at 1×, 2× or 3× with the game in focus, after repeated stalls |
 
-## 使用建议
+Both `idle` and `pacing` require **at least 524,288 cells** across the whole game grid. Both stay inactive in Sandbox mode.
 
-如果三倍速时画面仍明显停顿，先试一倍速。超大地图可能受原生模拟线程限制。此时即使倍率提高，每分钟能推进的游戏时间也可能几乎不变。一倍速通常给镜头移动和操作留下更多帧。地图本来就能跑满三倍速时，保持你习惯的档位即可。
+The mod runs offline, requires no AI assistant and adds no components to your saves. You can use it alongside Cluster Generation Manager (CGM) and Lila ONI MCP.
 
-在一份约 135 万格的后期存档里，三倍速下启用 MOD 后，帧率从 3.83 提高到 8.31 FPS，每个现实秒推进的游戏时间从 0.767 秒降到 0.748 秒。同档启用 MOD 后改用一倍速，约为 20 FPS，每个现实秒推进 0.726 个游戏秒。这是单机短测结果，收益和代价会随地图、视角和硬件变化。
+## Install on Windows
 
-| 功能名 | 作用 |
-| --- | --- |
-| `idle` | 对至少 524,288 格的大图，稳定暂停时合并重复的零时间刷新。保留导航更新，左键操作、模拟消息、切换星球或每隔约 0.2 秒触发完整刷新。右键和中键平移镜头不强制整图刷新。 |
-| `textures` | 同一批模拟数据只向同一张外部属性纹理上传一次。新的模拟结果仍会上传，即使缓冲区地址被复用。 |
-| `pacing` | 大图前台以原版 1、2、3 倍速运行时，若连续检测到原生模拟长时间阻塞，临时收紧 Unity 单帧允许计入的最大时间。保留玩家选择的倍速、物理步长和原版模拟步骤。暂停、失焦或退出时恢复。 |
+Close the game, then choose one installation method. If you downloaded the repository as a ZIP from GitHub, follow the **From source** instructions.
 
-## 兼容性和停用
+### From a packaged ZIP
 
-MOD 不减少活跃星球，不跳过有时间推进的模拟步，不调整物质、温度、产量、任务优先级或寻路规则。不同帧率下，动画、输入和按帧执行的其他 MOD 可能在不同的时刻触发，不能保证两次运行逐帧相同。
+Extract `Lila.OniOptimization.zip` into the following folder under **Documents**. The DLL and both YAML files should sit directly inside `Lila.OniOptimization`, with no extra folder in between.
 
-可在本 MOD 的 DLL 旁新建 UTF-8 文本文件 `disabled.txt`，每行填一个要停用的功能名，再重启游戏。删除文件即可恢复默认设置。
+```text
+Klei\OxygenNotIncluded\mods\Local\Lila.OniOptimization\
+├── Lila.OniOptimization.dll
+├── mod.yaml
+└── mod_info.yaml
+```
 
-画面更流畅时，额外的动画和任务调度仍可能让游戏时钟推进略慢。若你更看重挂机推进速度，或另一款 MOD 自行控制 Unity 时间，先停用 `pacing`。如果某个 MOD 绕过游戏的模拟消息接口直接写原生内存，或在暂停时出现画面延迟，先停用 `idle` 和 `textures`。正常游玩不需要安装开发用的性能探针。
+### From source
 
-在 `%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log` 中搜索 `[Lila.OniOptimization]` 可以查看各项是否启用。若某项的关键方法已有其他补丁，本 MOD 会单独跳过该项。需要完全停用时，在游戏「模组」中取消勾选并重启。
+With the .NET SDK and the game installed, open PowerShell in the repository root and run [the build script](build.ps1).
+
+```powershell
+.\build.ps1 -Install
+```
+
+If the game is in a different Steam library, supply its installation folder.
+
+```powershell
+.\build.ps1 -Install -GameDir 'D:\SteamLibrary\steamapps\common\OxygenNotIncluded'
+```
+
+To build the ZIP without installing, run `.\build.ps1`. The package appears in `bin\Lila.OniOptimization.zip`.
+
+### Enable and verify
+
+1. Launch the game, open **Mods**, enable **Lila ONI Optimization** and restart when prompted.
+2. Load a colony and play as usual. All three features are on by default and activate automatically when their conditions are met.
+3. To check which patches loaded, search `%USERPROFILE%\AppData\LocalLow\Klei\Oxygen Not Included\Player.log` for `[Lila.OniOptimization]`. If another mod has already patched a required method, the affected feature is skipped and the others can still load.
+
+## Choose a speed
+
+If the game stutters at 3×, try **1× while building or moving the camera**. If the simulation already keeps up at 3×, use whichever speed you prefer.
+
+Higher FPS can come at a small cost in simulation speed. In a short test on one PC with a late-game save of about 1.35 million cells, switching from 3× to 1× with the mod enabled more than doubled the frame rate. The game clock slowed by about 3%.
+
+| Selected speed | Mod | Average FPS | Game seconds per real second |
+| --- | --- | ---: | ---: |
+| 3× | Off | 3.83 | 0.767 |
+| 3× | On | 8.31 | 0.748 |
+| 1× | Off | 3.79 | 0.757 |
+| 1× | On | 19.92 | 0.726 |
+
+Results vary with hardware, colony and camera view. For unattended runs, try disabling `pacing` and compare how far the game clock advances over the same real-time interval.
+
+## Adjust or disable the mod
+
+Create a UTF-8 file named `disabled.txt` beside `Lila.OniOptimization.dll`. Put one feature name per line and restart the game. To disable only frame pacing, enter this single line.
+
+```text
+pacing
+```
+
+- If another mod controls Unity timing, disable `pacing` first.
+- If overlays lag while paused or another mod writes directly to simulation memory, try `idle` and `textures` on separate lines.
+- To restore defaults, delete `disabled.txt` and restart. To turn off the entire mod, uncheck it in **Mods** and restart.
+
+## How it works
+
+- **[Paused refreshes](src/idle_refresh.cs)** — While paused, the mod combines repeated updates that advance no game time. Navigation still updates every frame. Panning with the right or middle mouse button leaves the full refresh interval at about 0.2 seconds. A left-click, a simulation message or a world change triggers a full refresh sooner.
+- **[Texture uploads](src/texture_upload.cs)** — The mod skips duplicate uploads of unchanged data to the same texture. Fresh simulation results trigger a new upload even when the game reuses the same memory address.
+- **[Frame pacing](src/frame_pacing.cs)** — When the main thread repeatedly waits for simulation results, the mod temporarily limits how much game time Unity can count in one frame. This spreads work across more frames while preserving the selected speed and physics timestep. Pausing, switching away from the game or exiting restores the original limit.
+
+The mod keeps all active worlds and all simulation steps that advance time. It leaves material, temperature, production, task priority and pathfinding rules unchanged. A different frame rate can still change the timing of animations, input and other mods that run once per frame.
