@@ -7,7 +7,6 @@
     <DebugType>none</DebugType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <OniManaged Condition="'$(OniManaged)' == ''">../mod/lib</OniManaged>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src/*.cs" />

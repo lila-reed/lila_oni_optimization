@@ -93,3 +93,5 @@ pacing
 - **[Frame pacing](src/frame_pacing.cs)** — When the main thread repeatedly waits for simulation results, the mod temporarily limits how much game time Unity can count in one frame. This spreads work across more frames while preserving the selected speed and physics timestep. Pausing, switching away from the game or exiting restores the original limit.
 
 The mod keeps all active worlds and all simulation steps that advance time. It leaves material, temperature, production, task priority and pathfinding rules unchanged. A different frame rate can still change the timing of animations, input and other mods that run once per frame.
+
+[Development, offline checks and performance measurements (Chinese)](doc/optimization.md)

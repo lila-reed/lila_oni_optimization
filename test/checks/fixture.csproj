@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="checks.cs;../../src/*.cs" />
+    <Reference Include="$(OniManaged)/Assembly-CSharp.dll;$(OniManaged)/Assembly-CSharp-firstpass.dll;$(OniManaged)/UnityEngine.CoreModule.dll;$(OniManaged)/UnityEngine.InputLegacyModule.dll;$(OniManaged)/UnityEngine.dll;$(OniManaged)/0Harmony.dll" Private="true" />
+  </ItemGroup>
+</Project>

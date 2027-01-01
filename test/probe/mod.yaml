@@ -1,0 +1,3 @@
+title: "Lila ONI Performance Probe (development)"
+description: "Local frame timing for controlled tests. Writes CSV in this development mod directory."
+staticID: "Lila.OniPerfProbe"

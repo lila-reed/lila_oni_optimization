@@ -1,0 +1,11 @@
+{
+  "name": "lila-oni-optimization",
+  "private": true,
+  "engines": { "node": "26.x" },
+  "scripts": {
+    "test": "node --test test/optimization.test.mjs test/performance_saves.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

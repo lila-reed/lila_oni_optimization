@@ -1,6 +1,7 @@
 param(
     [string]$GameDir = $env:ONI_GAME_DIR,
     [switch]$Install,
+    [switch]$Development,
     [string]$ModsDir = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Klei\OxygenNotIncluded\mods')
 )
 $ErrorActionPreference = 'Stop'
@@ -20,6 +21,12 @@ $files = @('Lila.OniOptimization.dll', 'mod.yaml', 'mod_info.yaml') | ForEach-Ob
 $archive = Join-Path $PSScriptRoot 'bin\Lila.OniOptimization.zip'
 Compress-Archive -LiteralPath $files -DestinationPath $archive -Force
 Write-Host "Packaged $archive"
+if ($Development) {
+    foreach ($project in 'test/checks/fixture.csproj', 'test/probe/probe.csproj') {
+        dotnet build (Join-Path $PSScriptRoot $project) -c Release "-p:OniManaged=$managed"
+        if ($LASTEXITCODE -ne 0) { throw "Build failed: $project" }
+    }
+}
 if ($Install) {
     if (Get-Process -Name OxygenNotIncluded -ErrorAction SilentlyContinue | Where-Object { !$_.HasExited -and $_.Threads.Count -gt 0 }) {
         throw 'Exit Oxygen Not Included before installing.'

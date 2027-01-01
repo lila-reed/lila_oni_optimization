@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(OniManaged)' == ''">
+    <OniManaged Condition="'$(ONI_GAME_DIR)' != ''">$(ONI_GAME_DIR)/OxygenNotIncluded_Data/Managed</OniManaged>
+    <OniManaged Condition="'$(OniManaged)' == ''">$(MSBuildThisFileDirectory)lib</OniManaged>
+  </PropertyGroup>
+</Project>
